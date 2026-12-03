@@ -1,0 +1,100 @@
+/*  General */
+body {
+    margin: 0;
+    min-height: 100vh;              
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    background-image: url('images/jungle.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;    /* the background stays in place when scrolling */
+}
+
+/* Header  */
+#pageTitle {
+    font-family: 'Chewy', cursive;
+    font-size: 3.5em;
+    color: #ffeb3b;
+    text-shadow: 3px 3px 0 #1b5e20;
+    margin: 30px 0 10px;
+}
+
+.instructions {
+    font-size: 1.2em;
+    margin: 0 0 20px;
+}
+
+/*  Animals gallery */
+.myAnimals {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));  /* 7 equal columns that can shrink */
+    gap: 1.5vw;
+    padding: 0 3vw;                  /* space from the screen edges */
+}
+
+/* shared style for all animal buttons */
+.animal {
+    box-sizing: border-box;          /* width includes the border -> no overflow */
+    width: 100%;
+    aspect-ratio: 1;                 /* square: height = width */
+    padding: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 4px solid #8bc34a;
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    font-family: 'Chewy', cursive;
+    font-size: 5vw;
+    color: white;
+    text-shadow: 2px 2px 6px black;  /* dark shadow so the letter is clear on any image */
+    transition: transform 0.2s, box-shadow 0.2s;  /* smooth hover/press effect */
+}
+
+/* pseudo-class: when the mouse is over a button */
+.animal:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ffeb3b;
+}
+
+/* added by JS for a moment when a button is pressed (must come after :hover) */
+.animal.pressed {
+    opacity: 0.5;
+    transform: scale(0.9);
+}
+
+/* each animal gets its own image */
+.dog    { background-image: url('images/dog.jpg'); }
+.bird   { background-image: url('images/bird.jpg'); }
+.cat    { background-image: url('images/cat.jpg'); }
+.snake  { background-image: url('images/snake.jpg'); }
+.monkey { background-image: url('images/monkey.jpg'); }
+.tiger  { background-image: url('images/tiger.jpg'); }
+.rabbit { background-image: url('images/rabbit.jpg'); }
+
+/*  Counter for the something we didn't learn in JS */
+#counter {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 25px;
+    font-size: 1.3em;
+    color: #ffeb3b;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 30px;
+}
+
+
+/*  Responsive: phones */
+@media (max-width: 600px) {
+    .myAnimals {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .animal {
+        font-size: 9vw;              /* bigger letters, because the buttons are bigger */
+    }
+    #pageTitle {
+        font-size: 2.2em;
+    }
+}
